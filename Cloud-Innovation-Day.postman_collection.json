@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Registro Cloud Innovation Day",
+    "description": "Pruebas de la API REST (API Gateway + Lambda + DynamoDB) del laboratorio 'Despliegue de una aplicación serverless en AWS Lambda'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://TU-API-ID.execute-api.TU-REGION.amazonaws.com/dev",
+      "description": "Reemplaza con la URL base de tu API desplegada en API Gateway"
+    }
+  ],
+  "item": [
+    {
+      "name": "Registrar estudiante",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"E001\",\n  \"nombres\": \"Luis Ángel\",\n  \"apellidos\": \"Campos Valenzuela\",\n  \"correo\": \"luis.campos@tecsup.edu.pe\",\n  \"carrera\": \"Diseño y Desarrollo de Software\",\n  \"ciclo\": \"5\",\n  \"fechaRegistro\": \"2026-06-30\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/estudiantes",
+          "host": ["{{base_url}}"],
+          "path": ["estudiantes"]
+        }
+      }
+    },
+    {
+      "name": "Listar estudiantes",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/estudiantes",
+          "host": ["{{base_url}}"],
+          "path": ["estudiantes"]
+        }
+      }
+    },
+    {
+      "name": "Consultar estudiante por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/estudiantes/E001",
+          "host": ["{{base_url}}"],
+          "path": ["estudiantes", "E001"]
+        }
+      }
+    },
+    {
+      "name": "Eliminar estudiante",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/estudiantes/E001",
+          "host": ["{{base_url}}"],
+          "path": ["estudiantes", "E001"]
+        }
+      }
+    }
+  ]
+}
